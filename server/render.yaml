@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: stickaroo-api
+    runtime: node
+    repo: https://github.com/atreyakamat/Stickaroo
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        value: https://stickaroo.app

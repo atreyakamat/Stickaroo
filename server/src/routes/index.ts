@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import authRoutes from './auth.routes.js';
+import noteRoutes from './note.routes.js';
+import folderRoutes from './folder.routes.js';
+
+const router = Router();
+
+router.use('/auth', authRoutes);
+router.use('/notes', noteRoutes);
+router.use('/folders', folderRoutes);
+router.get('/health', (_req, res) => res.json({ status: 'ok' }));
+
+export default router;
