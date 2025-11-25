@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
 import clsx from 'classnames';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { HTMLMotionProps } from 'framer-motion';
 
-interface LuxButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface LuxButtonProps extends HTMLMotionProps<'button'> {
   variant?: 'primary' | 'ghost';
   children: ReactNode;
 }
