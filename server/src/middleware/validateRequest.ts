@@ -1,8 +1,10 @@
-import type { AnyZodObject } from 'zod';
+import type { AnyZodObject, ZodEffects } from 'zod';
 import type { RequestHandler } from 'express';
 import { StatusCodes } from 'http-status-codes';
 
-export const validateBody = (schema: AnyZodObject): RequestHandler => {
+type SupportedSchema = AnyZodObject | ZodEffects<AnyZodObject>;
+
+export const validateBody = (schema: SupportedSchema): RequestHandler => {
   return async (req, res, next) => {
     try {
       req.body = await schema.parseAsync(req.body);

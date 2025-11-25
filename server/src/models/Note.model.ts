@@ -1,4 +1,4 @@
-import { Schema, model, type Document, type Types } from 'mongoose';
+import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
 
 export interface INotePosition {
   x: number;
@@ -18,7 +18,7 @@ export interface INote {
   position: INotePosition;
 }
 
-export interface INoteDocument extends INote, Document {}
+export type INoteDocument = HydratedDocument<INote>;
 
 const noteSchema = new Schema<INote>(
   {
@@ -39,4 +39,4 @@ const noteSchema = new Schema<INote>(
   { timestamps: true }
 );
 
-export const Note = model<INoteDocument>('Note', noteSchema);
+export const Note = model<INote>('Note', noteSchema);

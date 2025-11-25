@@ -1,11 +1,11 @@
-import { Schema, model, type Document, type Types } from 'mongoose';
+import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
 
 export interface IFolder {
   owner: Types.ObjectId;
   name: string;
 }
 
-export interface IFolderDocument extends IFolder, Document {}
+export type IFolderDocument = HydratedDocument<IFolder>;
 
 const folderSchema = new Schema<IFolder>(
   {
@@ -15,4 +15,4 @@ const folderSchema = new Schema<IFolder>(
   { timestamps: { createdAt: true, updatedAt: false } }
 );
 
-export const Folder = model<IFolderDocument>('Folder', folderSchema);
+export const Folder = model<IFolder>('Folder', folderSchema);

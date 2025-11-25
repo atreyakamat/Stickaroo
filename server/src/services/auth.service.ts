@@ -1,4 +1,4 @@
-import { User } from '../models/User.model.js';
+import { User, type IUserDocument } from '../models/User.model.js';
 import { hashPassword, comparePassword } from '../utils/password.js';
 import { ApiError } from '../utils/ApiError.js';
 import { StatusCodes } from 'http-status-codes';
@@ -16,7 +16,7 @@ export const registerUser = async (username: string, email: string, password: st
 };
 
 export const loginUser = async (email: string, password: string) => {
-  const user = await User.findOne({ email });
+  const user = await User.findOne<IUserDocument>({ email });
   if (!user) {
     throw new ApiError(StatusCodes.UNAUTHORIZED, 'Invalid credentials');
   }
